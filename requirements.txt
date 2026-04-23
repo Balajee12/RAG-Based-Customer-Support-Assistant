@@ -12,3 +12,5 @@ tiktoken==0.7.0
 typing-extensions==4.12.2
 flask==3.0.3
 flask-cors==4.0.1
+waitress==3.0.0
+gunicorn==22.0.0

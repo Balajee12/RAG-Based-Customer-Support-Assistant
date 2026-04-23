@@ -669,7 +669,7 @@
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 120000); // 2 min timeout
 
-      const res = await fetch("/upload", {
+      const res = await fetch("/api/upload", {
         method: "POST",
         body: formData,
         signal: controller.signal
@@ -729,7 +729,7 @@
     const typingEl = appendTyping();
 
     try {
-      const res = await fetch("/chat", {
+      const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text })
@@ -759,7 +759,7 @@
   // ── Reset ──
   resetBtn.addEventListener("click", async () => {
     try {
-      const res = await fetch("/reset", { method: "POST" });
+      const res = await fetch("/api/reset", { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
 
@@ -838,7 +838,7 @@
   // ── Check status on load ──
   (async () => {
     try {
-      const res = await fetch("/status");
+      const res = await fetch("/api/status");
       const data = await res.json();
       if (data.indexed) {
         documentLoaded = true;
